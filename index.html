@@ -656,6 +656,16 @@ section.trust{border:0 !important;background:transparent !important}
 }
 @media (max-width:899px){.bh-br{display:none}}
 .ps-big{white-space:nowrap}@media (min-width:1000px){.ps-big{font-size:clamp(17px,1.65vw,22px) !important}}
+
+/* Elementos del manual de marca */
+*{font-stretch:normal !important}
+.bh-h{letter-spacing:-.025em}
+.bh-trust li{display:inline-flex;align-items:center;gap:7px}
+.bh-trust img{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
+.tr-ic img{width:34px;height:34px;object-fit:contain}
+.bhero{position:relative}
+.bh-stk{position:absolute;z-index:2;width:150px;height:150px;right:max(32px,calc((100% - 1088px)/2 + 24px));bottom:56px;transform:rotate(8deg);filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));pointer-events:none;max-width:none !important}
+@media (max-width:899px){.bh-stk{width:92px;height:92px;top:16px;bottom:auto;right:14px}}
 </style>
 
 <div class="announce" aria-live="polite"><span id="annTxt">Domicilios en Medellín · Envíos nacionales e internacionales</span></div>
@@ -672,12 +682,13 @@ section.trust{border:0 !important;background:transparent !important}
 </header>
 <section class="bhero" aria-labelledby="bhH">
   <img class="bh-img" src="tienda/hero.jpg" alt="Interior de la tienda Te Amo Medellín con camisetas, sombreros y artesanías" fetchpriority="high">
+  <img class="bh-stk" src="marca/sticker-pedacito.svg" alt="Sticker Te Amo Medellín: Un pedacito de aquí">
   <div class="bh-in">
     <span class="bh-ey" data-i18n="bhEy">Souvenirs de Medellín · El Poblado</span>
     <h1 class="bh-h" id="bhH" data-i18n-html="bhH">Un pedacito de<br class="bh-br"> <em>Medellín</em> pa’ llevar</h1>
     <p class="bh-p" data-i18n="bhP">Café, artesanías, camisetas y detalles paisas, elegidos con amor en nuestras dos tiendas.</p>
     <div class="bh-cta"><a class="bh-btn" href="#categorias" data-i18n="bhShop">Ver tienda</a><a class="bh-btn ghost" href="#empresas" data-i18n="bhBiz">Regalos corporativos</a></div>
-    <ul class="bh-trust"><li data-i18n="bhT1">🛵 Domicilio a tu hotel</li><li data-i18n="bhT2">📦 Envíos a toda Colombia</li><li data-i18n="bhT3">🏬 2 tiendas en El Poblado</li></ul>
+    <ul class="bh-trust"><li><img src="marca/bolsa.svg" alt="" aria-hidden="true"><span data-i18n="bhT1">Domicilio a tu hotel</span></li><li><img src="marca/caja.svg" alt="" aria-hidden="true"><span data-i18n="bhT2">Envíos a toda Colombia</span></li><li><img src="marca/pin.svg" alt="" aria-hidden="true"><span data-i18n="bhT3">2 tiendas en El Poblado</span></li></ul>
   </div>
 </section>
 <section class="hero">
@@ -729,7 +740,7 @@ section.trust{border:0 !important;background:transparent !important}
   </div>
 </section>
 
-<section class="trust" aria-label="Por qué comprarnos"><div class="wrap"><ul><li><span class="tr-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span><span><b data-i18n="tr1H"></b><small data-i18n="tr1P"></small></span></li><li><span class="tr-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg></span><span><b data-i18n="tr2H"></b><small data-i18n="tr2P"></small></span></li><li><span class="tr-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span><span><b data-i18n="tr3H"></b><small data-i18n="tr3P"></small></span></li><li><span class="tr-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 10.5h6M9 13.5h4"/></svg></span><span><b data-i18n="tr4H"></b><small data-i18n="tr4P"></small></span></li></ul></div></section>
+<section class="trust" aria-label="Por qué comprarnos"><div class="wrap"><ul><li><span class="tr-ic"><img src="marca/flor-verde.svg" alt="" aria-hidden="true"></span><span><b data-i18n="tr1H"></b><small data-i18n="tr1P"></small></span></li><li><span class="tr-ic"><img src="marca/tarjeta-verde.svg" alt="" aria-hidden="true"></span><span><b data-i18n="tr2H"></b><small data-i18n="tr2P"></small></span></li><li><span class="tr-ic"><img src="marca/caja-verde.svg" alt="" aria-hidden="true"></span><span><b data-i18n="tr3H"></b><small data-i18n="tr3P"></small></span></li><li><span class="tr-ic"><img src="marca/chat-verde.svg" alt="" aria-hidden="true"></span><span><b data-i18n="tr4H"></b><small data-i18n="tr4P"></small></span></li></ul></div></section>
 <section class="info"><div class="wrap">
   <div class="biz" id="empresas">
     <div><span class="eyebrow" data-i18n="bizEy">Empresas y al por mayor</span><h2 data-i18n="bizH">Kits empresariales y regalos corporativos</h2><p data-i18n="bizP">Armamos kits con productos típicos de Medellín para clientes, colaboradores y eventos, y vendemos al por mayor productos seleccionados.</p></div>
@@ -910,7 +921,7 @@ const T={es:{
  each:'c/u',follow:'Síguenos y <em>enamórate</em> de Medellín',
  foot:'Te Amo Medellín · Souvenirs. Los precios incluyen impuestos. Las cantidades se actualizan cada día desde nuestro inventario, así que te confirmamos todo al recibir tu pedido.',
  mHome:'Inicio',mShop:'Tienda',mBiz:'Regalos corporativos',mStore:'Nuestra tienda',mPaisa:'Diccionario paisa',mVisit:'Visítanos y formas de pago',mContact:'Contáctanos por WhatsApp',mAll:'Ver todo',
- ann:['✈️ ¿Te vas pronto? Te lo llevamos a tu hotel','💼 ¿Emprendes? Arequipe La Villa por paquete x30 a precio por mayor','🚚 Domicilios en Medellín y envíos internacionales','🎁 Kits corporativos: cotiza por WhatsApp','📍 Tiendas en Calle 10 y Manila, El Poblado'],promoEy:'Promo',packU:u=>`Sale a ${u} c/u`,packG:(s,g)=>`Véndelo a ${s} y ganas ${g} por paquete`,upTxt:u=>`💼 ¿Vas a revender? Por paquete x30 sale a ${u} c/u`,bkH:'¿Emprendes? Compra por paquete y gana',bkP:(n,u,s,g)=>`${n}: sale a ${u} c/u. Si lo vendes a ${s}, te ganas ${g} por paquete.`,bkGo:'Ver precios por mayor →',mBulk:'💼 Para emprender · por mayor',bhEy:'Souvenirs de Medellín · El Poblado',bhH:'Un pedacito de<br class="bh-br"> <em>Medellín</em> pa’ llevar',bhP:'Café, artesanías, camisetas y detalles paisas, elegidos con amor en nuestras dos tiendas.',bhShop:'Ver tienda',bhBiz:'Regalos corporativos',bhT1:'🛵 Domicilio a tu hotel',bhT2:'📦 Envíos a toda Colombia',bhT3:'🏬 2 tiendas en El Poblado',promoH:'Promos de la semana',buy:'¡Compra aquí!',
+ ann:['✈️ ¿Te vas pronto? Te lo llevamos a tu hotel','💼 ¿Emprendes? Arequipe La Villa por paquete x30 a precio por mayor','🚚 Domicilios en Medellín y envíos internacionales','🎁 Kits corporativos: cotiza por WhatsApp','📍 Tiendas en Calle 10 y Manila, El Poblado'],promoEy:'Promo',packU:u=>`Sale a ${u} c/u`,packG:(s,g)=>`Véndelo a ${s} y ganas ${g} por paquete`,upTxt:u=>`💼 ¿Vas a revender? Por paquete x30 sale a ${u} c/u`,bkH:'¿Emprendes? Compra por paquete y gana',bkP:(n,u,s,g)=>`${n}: sale a ${u} c/u. Si lo vendes a ${s}, te ganas ${g} por paquete.`,bkGo:'Ver precios por mayor →',mBulk:'💼 Para emprender · por mayor',bhEy:'Souvenirs de Medellín · El Poblado',bhH:'Un pedacito de<br class="bh-br"> <em>Medellín</em> pa’ llevar',bhP:'Café, artesanías, camisetas y detalles paisas, elegidos con amor en nuestras dos tiendas.',bhShop:'Ver tienda',bhBiz:'Regalos corporativos',bhT1:'Domicilio a tu hotel',bhT2:'Envíos a toda Colombia',bhT3:'2 tiendas en El Poblado',promoH:'Promos de la semana',buy:'¡Compra aquí!',
  shopH:'Ven a <em>conocernos</em>',shopP:'Dos tiendas en El Poblado llenas de Medellín: souvenirs, artesanías, café y dulces típicos.',
  bizEy:'Empresas y al por mayor',bizH:'Kits empresariales y regalos corporativos',bizP:'Armamos kits con productos típicos de Medellín para clientes, colaboradores y eventos, y vendemos al por mayor productos seleccionados.',bizBtn:'Cotizar por WhatsApp',
  visitH:'Visítanos',how:'Cómo llegar →',payH:'Formas de pago',pay1:'Tarjeta débito y crédito en tienda',pay2:'Efectivo en tienda',pay3:'Transferencia, código QR y link de pago',
@@ -939,7 +950,7 @@ en:{
  each:'each',follow:'Follow us and <em>fall in love</em> with Medellín',
  foot:'Te Amo Medellín · Souvenirs. Prices in Colombian pesos (COP), taxes included. Stock is updated daily from our inventory, and we confirm everything when we receive your order.',
  mHome:'Home',mShop:'Shop',mBiz:'Corporate gifts',mStore:'Our store',mPaisa:'Paisa dictionary',mVisit:'Visit us & payments',mContact:'Contact us on WhatsApp',mAll:'See all',
- ann:['✈️ Leaving soon? We deliver to your hotel','💼 Reselling? Arequipe La Villa in packs of 30 at wholesale price','🚚 Delivery in Medellín & international shipping','🎁 Corporate gifts & kits · Quote on WhatsApp','📍 Two stores in El Poblado: Calle 10 & Manila'],promoEy:'Deal',packU:u=>`Only ${u} each`,packG:(s,g)=>`Resell at ${s} and earn ${g} per pack`,upTxt:u=>`💼 Reselling? Pack of 30 at ${u} each`,bkH:'Starting a business? Buy by the pack',bkP:(n,u,s,g)=>`${n}: ${u} each. Resell at ${s} and earn ${g} per pack.`,bkGo:'See wholesale prices →',mBulk:'💼 Wholesale · for resellers',bhEy:'Medellín souvenirs · El Poblado',bhH:'A little piece of<br class="bh-br"> <em>Medellín</em> to take home',bhP:'Coffee, handicrafts, T-shirts and paisa gifts, picked with love in our two stores.',bhShop:'Shop now',bhBiz:'Corporate gifts',bhT1:'🛵 Delivery to your hotel',bhT2:'📦 Shipping across Colombia',bhT3:'🏬 2 stores in El Poblado',promoH:'This week’s deals',buy:'Shop now!',
+ ann:['✈️ Leaving soon? We deliver to your hotel','💼 Reselling? Arequipe La Villa in packs of 30 at wholesale price','🚚 Delivery in Medellín & international shipping','🎁 Corporate gifts & kits · Quote on WhatsApp','📍 Two stores in El Poblado: Calle 10 & Manila'],promoEy:'Deal',packU:u=>`Only ${u} each`,packG:(s,g)=>`Resell at ${s} and earn ${g} per pack`,upTxt:u=>`💼 Reselling? Pack of 30 at ${u} each`,bkH:'Starting a business? Buy by the pack',bkP:(n,u,s,g)=>`${n}: ${u} each. Resell at ${s} and earn ${g} per pack.`,bkGo:'See wholesale prices →',mBulk:'💼 Wholesale · for resellers',bhEy:'Medellín souvenirs · El Poblado',bhH:'A little piece of<br class="bh-br"> <em>Medellín</em> to take home',bhP:'Coffee, handicrafts, T-shirts and paisa gifts, picked with love in our two stores.',bhShop:'Shop now',bhBiz:'Corporate gifts',bhT1:'Delivery to your hotel',bhT2:'Shipping across Colombia',bhT3:'2 stores in El Poblado',promoH:'This week’s deals',buy:'Shop now!',
  shopH:'Come <em>visit us</em>',shopP:'Two stores in El Poblado full of Medellín: souvenirs, crafts, coffee and local sweets.',
  bizEy:'Companies & wholesale',bizH:'Corporate kits and business gifts',bizP:'We build kits with typical Medellín products for clients, teams and events, and sell selected products wholesale.',bizBtn:'Get a quote on WhatsApp',
  visitH:'Visit us',how:'Directions →',payH:'Payment methods',pay1:'Debit and credit cards in store',pay2:'Cash in store',pay3:'Bank transfer, QR code and payment link',
