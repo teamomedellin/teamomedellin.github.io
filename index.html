@@ -7,6 +7,8 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Store", "priceRange": "$", "url": "https://teamomedellin.github.io/", "image": "https://teamomedellin.github.io/tienda/fachada.jpg", "sameAs": ["https://www.instagram.com/teamomedellinoficial/", "https://www.tiktok.com/@souvenirsmedellin"], "paymentAccepted": "Efectivo, tarjeta, transferencia, QR", "currenciesAccepted": "COP", "name": "Te Amo Medellín Souvenirs · Calle 10", "telephone": "+57 313 474 0880", "address": {"@type": "PostalAddress", "streetAddress": "Calle 10 #37-41", "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"}, "geo": {"@type": "GeoCoordinates", "latitude": 6.209194, "longitude": -75.567133}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday"], "opens": "08:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "08:00", "closes": "20:00"}]}, {"@context": "https://schema.org", "@type": "Store", "priceRange": "$", "url": "https://teamomedellin.github.io/", "image": "https://teamomedellin.github.io/tienda/fachada.jpg", "sameAs": ["https://www.instagram.com/teamomedellinoficial/", "https://www.tiktok.com/@souvenirsmedellin"], "paymentAccepted": "Efectivo, tarjeta, transferencia, QR", "currenciesAccepted": "COP", "name": "Te Amo Medellín Souvenirs · Manila", "telephone": "+57 324 421 3595", "address": {"@type": "PostalAddress", "streetAddress": "Calle 13 #43D-27, Manila", "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"}, "geo": {"@type": "GeoCoordinates", "latitude": 6.2141451, "longitude": -75.5718847}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "08:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "09:00", "closes": "17:00"}]}]</script>
 <meta property="og:title" content="Te Amo Medellín Souvenirs · Catálogo"><meta property="og:description" content="Un pedacito de Medellín para llevar. Arma tu pedido y envíalo por WhatsApp.">
 <meta property="og:image" content="https://teamomedellin.github.io/fotos2/llav-eco-1.jpg"><meta name="theme-color" content="#18181E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DK2YW3W0DN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-DK2YW3W0DN",{currency:"COP"});</script>
 <style>html,body{margin:0}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -818,6 +820,7 @@ section.trust{border:0 !important;background:transparent !important}
 <h3>¿Para qué los usamos?</h3>
 <ul><li>Procesar, confirmar y entregar tu pedido.</li><li>Expedir la factura electrónica, como lo exige la ley.</li><li>Contactarte sobre tu pedido, cambios o devoluciones.</li><li>Atender tus peticiones, quejas o reclamos.</li></ul>
 <p>No vendemos tus datos. No te enviaremos publicidad a menos que nos lo autorices aparte.</p>
+<p>Usamos Google Analytics para saber, de forma agregada, cuántas personas visitan la página y qué productos les interesan. Esta herramienta usa cookies de analítica y no recibe tu nombre, documento ni dirección.</p>
 <h3>¿Con quién los compartimos?</h3>
 <p>Solo con quienes nos ayudan a cumplir tu pedido: la pasarela de pagos (Bold), el domiciliario o la transportadora, nuestro sistema de facturación y los proveedores tecnológicos que alojan esta página y los pedidos. Todos deben protegerlos.</p>
 <h3>Tus derechos</h3>
@@ -831,6 +834,7 @@ section.trust{border:0 !important;background:transparent !important}
 <h3>Why we use it</h3>
 <ul><li>To process, confirm and deliver your order.</li><li>To issue the electronic invoice required by law.</li><li>To contact you about your order, exchanges or returns.</li><li>To handle requests and complaints.</li></ul>
 <p>We never sell your data and won't send you marketing unless you authorize it separately.</p>
+<p>We use Google Analytics to understand, in aggregate, how many people visit and which products they like. It uses analytics cookies and never receives your name, ID or address.</p>
 <h3>Who we share it with</h3>
 <p>Only those who help fulfil your order: the payment gateway (Bold), the courier, our invoicing system and the tech providers hosting this site and our orders.</p>
 <h3>Your rights</h3>
@@ -1157,7 +1161,9 @@ function refreshCard(key){
     const gal=card.querySelector(".gal"); if(gal&&typeof o.ph==="number") gal.scrollTo({left:o.ph*gal.clientWidth,behavior:"smooth"});
   });
 }
-function setQty(k,q){const id=pid(k);const {p,o}=OPT[id];let other=0;cart.forEach((v,kk)=>{if(kk!==k&&pid(kk)===id)other+=v});q=Math.max(0,Math.min(q,o.q-other));if(q)cart.set(k,q);else cart.delete(k);if(sel[p.key]===id)refreshCard(p.key);renderOrder()}
+function ga(ev,pr){try{if(window.gtag)gtag("event",ev,Object.assign({currency:"COP"},pr||{}))}catch(_){}}
+function gaItems(list){const a=[];(list||[...cart]).forEach(([k,q])=>{const x=OPT[pid(k)];if(x)a.push({item_id:String(x.o.id),item_name:x.p.name+(x.o.label?" · "+x.o.label:""),item_category:x.p.cat,price:x.o.price,quantity:q})});return a}
+function setQty(k,q){const id=pid(k);const {p,o}=OPT[id];const _prev=cart.get(k)||0;setTimeout(()=>{const n=cart.get(k)||0;if(n>_prev)ga("add_to_cart",{value:o.price*(n-_prev),items:[{item_id:String(o.id),item_name:p.name,item_category:p.cat,price:o.price,quantity:n-_prev}]})},0);let other=0;cart.forEach((v,kk)=>{if(kk!==k&&pid(kk)===id)other+=v});q=Math.max(0,Math.min(q,o.q-other));if(q)cart.set(k,q);else cart.delete(k);if(sel[p.key]===id)refreshCard(p.key);renderOrder()}
 function lineName(k,forMsg){const {p,o}=OPT[pid(k)];const d=pdx(k);let s=pn(p)+(o.label?` (${ol(o)})`:"");if(d!=null)s+=` · ${t("design")} ${d+1}/${p.photos.length}`;if(forMsg&&LANG==="en")s+=` [${p.name}${o.label?" "+o.label:""}]`;if(forMsg)s+=` (Ref. ${o.id})`;return s}
 function thumbOf(k){const {p,o}=OPT[pid(k)];const d=pdx(k);const i=d!=null?d:(typeof o.ph==="number"?o.ph:0);return p.photos[i]||""}
 document.getElementById("list").addEventListener("click",e=>{
@@ -1180,7 +1186,7 @@ function cashText(c,e){const sub=cartSub(),sh=SHIP[e.tipo]||0,ref=getRef();
   const ent=e.tipo==="tienda"?`🏬 Recojo en tienda ${e.tienda==="manila"?"Manila":"Calle 10"}`:`🛵 Domicilio en Medellín: ${e.dir}${e.detalle?" · "+e.detalle:""}, ${e.barrio}`;
   return `${t("cashHi")}\n\n${t("cashSee")}: ${SHARE_URL}#pedido=${cartCode()}\n${lines}\n\nProductos ${fmt(sub)} · Envío ${sh?fmt(sh):"$0"} · *Total ${fmt(sub+sh)}*\n💵 Pago en efectivo ${e.tipo==="tienda"?"en la tienda":"al recibir"}\n\n👤 ${c.nombre} · ${c.tipoDoc} ${c.doc}\n📱 ${c.cel} · ${c.correo}\n${ent}`+(e.notas?`\n📝 ${e.notas}`:"")+(ref?`\n\n📍 ${t("refL")}: ${ref}`:"")}
 function refName(r){return String(r).replace(/[^\p{L}\p{N}\- _]/gu,"").slice(0,40).replace(/[-_]+/g," ").trim().replace(/\b\p{L}/gu,c=>c.toUpperCase())}
-(function(){try{const u=new URLSearchParams(location.search).get("ref")||(location.hash.match(/ref=([^&]+)/)||[])[1];if(u){const n=refName(decodeURIComponent(u));if(n)localStorage.setItem("tam_ref",JSON.stringify({n,t:Date.now()}))}}catch(_){}})();
+(function(){try{const u=new URLSearchParams(location.search).get("ref")||(location.hash.match(/ref=([^&]+)/)||[])[1];if(u){const n=refName(decodeURIComponent(u));if(n){localStorage.setItem("tam_ref",JSON.stringify({n,t:Date.now()}));try{gtag("event","llegada_qr",{origen:n})}catch(_){}}}}catch(_){}})();
 function getRef(){try{const x=JSON.parse(localStorage.getItem("tam_ref")||"null");if(x&&Date.now()-x.t<30*864e5)return x.n}catch(_){}return ""}
 const SHARE_URL="https://teamomedellin.github.io/";
 function cartCode(){return "TAM-"+[...cart].map(([k,q])=>{const d=pdx(k);return pid(k)+(d!=null?"."+(d+1):"")+"x"+q}).join(",")}
@@ -1235,7 +1241,7 @@ function coUpdate(){const tipo=coF.tipo.value;const intl=tipo==="intl";
   const sub=cartSub(),sh=SHIP[tipo]||0;document.getElementById("coSub").textContent=fmt(sub);document.getElementById("coShipV").textContent=sh?fmt(sh):t("coFree");document.getElementById("coTot").textContent=fmt(sub+sh);
   document.getElementById("coIntlWa").href=waLink(orderText()+"\n\n🌎 Envío internacional")}
 coF.addEventListener("change",coUpdate);
-function openCo(){closeSheet();try{const sv=JSON.parse(localStorage.getItem("tam_cliente")||"null");if(sv)for(const k in sv)if(coF[k]&&!coF[k].value&&coF[k].type!=="radio")coF[k].value=sv[k]}catch(_){}coUpdate();co.hidden=false;coScrim.hidden=false;document.getElementById("coClose").focus()}
+function openCo(){ga("begin_checkout",{value:cartSub(),items:gaItems()});closeSheet();try{const sv=JSON.parse(localStorage.getItem("tam_cliente")||"null");if(sv)for(const k in sv)if(coF[k]&&!coF[k].value&&coF[k].type!=="radio")coF[k].value=sv[k]}catch(_){}coUpdate();co.hidden=false;coScrim.hidden=false;document.getElementById("coClose").focus()}
 function closeCo(){co.hidden=true;coScrim.hidden=true}
 document.getElementById("coClose").onclick=closeCo;coScrim.onclick=closeCo;
 document.getElementById("payBold").onclick=openCo;
@@ -1254,11 +1260,12 @@ coF.addEventListener("submit",async ev=>{ev.preventDefault();const tipo=coF.tipo
   const v=n=>coF[n].value.trim();const cliente={nombre:v("nombre"),tipoDoc:coF.tipoDoc.value,doc:v("doc"),cel:v("cel"),correo:v("correo")};
   const entrega={tipo,tienda:tipo==="tienda"?coF.tienda.value:"",dir:v("dir"),detalle:v("detalle"),barrio:v("barrio"),ciudad:tipo==="medellin"?"Medellín":v("ciudad"),depto:tipo==="medellin"?"Antioquia":v("depto"),notas:v("notas")};
   try{localStorage.setItem("tam_cliente",JSON.stringify({nombre:cliente.nombre,doc:cliente.doc,cel:cliente.cel,correo:cliente.correo,dir:entrega.dir,detalle:entrega.detalle,barrio:entrega.barrio}))}catch(_){}
-  if(coF.pago.value==="efectivo"&&tipo!=="nacional"){window.open(waLink(cashText(cliente,entrega)),"_blank","noopener");return}
+  if(coF.pago.value==="efectivo"&&tipo!=="nacional"){ga("generate_lead",{value:cartSub()+(SHIP[tipo]||0),lead_source:"efectivo_"+tipo});ga("pedido_efectivo",{value:cartSub()+(SHIP[tipo]||0),entrega:tipo});window.open(waLink(cashText(cliente,entrega)),"_blank","noopener");return}
   const btn=document.getElementById("coPay");btn.disabled=true;coErr("");
   try{const items=[...cart].map(([k,q])=>({id:pid(k),q,d:pdx(k)}));
     const r=await fetch(PAY.worker,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items,cliente,entrega,ref:getRef()})});const d=await r.json();if(!r.ok||d.error)throw new Error(d.error||r.status);
     try{localStorage.setItem("tam_paycart",JSON.stringify({cart:[...cart],orderId:d.orderId,amount:d.amount,t:Date.now()}))}catch(_){}
+    ga("add_payment_info",{value:d.amount,payment_type:"bold",items:gaItems()});
     await boldLoad();
     const dt={PP:"PP",CC:"CC",CE:"CE",NIT:"NIT"}[cliente.tipoDoc]||"CC";
     const ck=new BoldCheckout({orderId:d.orderId,currency:"COP",amount:String(d.amount),apiKey:PAY.apiKey,integritySignature:d.signature,description:"Pedido Te Amo Medellín "+d.orderId,redirectionUrl:SHARE_URL,
@@ -1271,8 +1278,10 @@ coF.addEventListener("submit",async ev=>{ev.preventDefault();const tipo=coF.tipo
     if(st==="approved"||st==="pending"||st==="processing"){openSheet();payShow(t("coCheck"));
       let estado="";for(let i=0;i<4&&estado!=="APPROVED";i++){try{const r=await fetch(PAY.worker+"/confirmar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId:id})});estado=(await r.json()).estado}catch(_){}if(estado!=="APPROVED")await new Promise(r=>setTimeout(r,3000))}
       cart.clear();renderOrder();try{localStorage.removeItem("tam_paycart")}catch(_){}
+      if(estado==="APPROVED"||st==="approved")ga("purchase",{transaction_id:id,value:saved?saved.amount:0,items:saved?gaItems(saved.cart):[]});
       openSheet();payShow(t("coDone")(id));PAID={id,amount:saved?saved.amount:0}}
     else{if(saved&&saved.orderId===id){cart.clear();saved.cart.forEach(([k,q])=>cart.set(k,q));renderOrder()}openSheet();payShow(t("payKo"))}},{once:true})}catch(_){}})();
+document.addEventListener("click",e=>{const a=e.target.closest("#wa,#coIntlWa");if(a){const v=cartSub();ga("generate_lead",{value:v,lead_source:a.id==="wa"?"whatsapp":"internacional"});ga("pedido_whatsapp",{value:v,tipo:a.id==="wa"?"carrito":"internacional"})}},true);
 function updateWa(){document.getElementById("wa").href="https://wa.me/"+String(CONFIG.whatsapp).replace(/\D/g,"")+"?text="+encodeURIComponent(orderText())}
 document.getElementById("cname").addEventListener("input",updateWa);
 const sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim");
