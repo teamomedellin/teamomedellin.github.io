@@ -742,6 +742,75 @@ body.pv .bhero.hx,body.pv .ts{display:none !important}
 .ts b{display:block;font:700 14px/1.25 var(--f-body)}
 .ts small{display:block;font:400 12.5px/1.35 var(--f-body);opacity:.8}
 @media (max-width:899px){.ts ul{grid-template-columns:1fr 1fr;gap:12px 12px;padding:14px 0}.ts li{gap:9px}.ts img{width:24px;height:24px;flex-basis:24px}.ts b{font-size:12.5px;font-weight:600}.ts small{display:none}}
+
+/* ===================== FASE 1 · v2 (ajustes de dirección creativa) ===================== */
+/* Encabezado: más marca, más legible */
+.topbar .tb-row{min-height:84px;gap:28px}
+.tb-logo img{height:64px !important}
+.tb-link{font-size:15.5px;font-weight:600;letter-spacing:-.005em}
+.tb-nav{gap:34px}
+#tbSearch{width:auto !important;padding:0 14px 0 12px !important;gap:8px;display:inline-flex !important;align-items:center;border:1.5px solid rgba(24,24,30,.22) !important;border-radius:999px !important;height:42px;font:600 14px var(--f-body)}
+#tbSearch svg{width:19px;height:19px}
+.tb-lang{margin:0 2px}
+.tb-lang button{font-size:12.5px;padding:7px 10px;min-height:32px}
+#tbBag{width:46px !important;height:46px !important}
+#tbBag svg{width:25px;height:25px}
+#tbCount{font-size:11px !important;min-width:19px;height:19px;top:2px !important;right:2px !important}
+@media (max-width:899px){
+  .topbar .tb-row{grid-template-columns:40px 1fr auto;min-height:64px;gap:6px}
+  .tb-logo{justify-self:start;margin-left:2px}
+  .tb-logo img{height:48px !important}
+  .tb-lang{display:flex !important;margin:0}
+  .tb-lang button{padding:6px 8px;font-size:12px;min-height:30px}
+  #tbSearch{border:0 !important;padding:0 !important;width:42px !important}
+  .tb-lbl{display:none}
+  .tb-right{gap:2px}
+}
+/* Portada: texto paisa + personalidad discreta */
+.hx-grid{padding-block:40px 56px}
+.hx-h{font-size:clamp(42px,5.4vw,76px)}
+.hx-col{overflow:visible}
+.hx-doo{position:absolute;pointer-events:none;opacity:.95}
+.hx-doo.d1{width:80px;top:-44px;left:-74px;transform:rotate(-8deg)}
+.hx-doo.d2{width:54px;bottom:-52px;right:24px;transform:rotate(6deg)}
+@media (max-width:899px){
+  .hx-grid{padding-block:22px 30px;gap:18px}
+  .hx-h{font-size:clamp(34px,9.6vw,42px);margin-bottom:10px}
+  .hx-p{font-size:16px;line-height:1.5;margin-bottom:16px}
+  .hx-col{height:180px}
+  .hx-doo.d1{display:none}
+  .hx-f img[src*="monedero"]{object-position:50% 65%}
+  .hx-doo.d2{display:none}
+  .hx-stk{width:78px;height:78px;bottom:-24px;right:-4px}
+}
+/* Franja de servicios: más grande y legible */
+.ts ul{padding:22px 0;gap:22px}
+.ts li{gap:14px}
+.ts img{width:40px;height:40px;flex:0 0 40px}
+.ts b{font-size:15px;line-height:1.25;color:#FFF9DE}
+.ts small{display:block !important;font-size:13.5px;color:#FFF9DE;opacity:.88}
+@media (max-width:899px){
+  .ts ul{grid-template-columns:1fr 1fr;gap:16px 12px;padding:18px 0}
+  .ts li{flex-direction:row;align-items:flex-start;gap:10px}
+  .ts img{width:30px;height:30px;flex:0 0 30px;margin-top:2px}
+  .ts b{font-size:13.5px;font-weight:700;line-height:1.2}
+  .ts small{font-size:12px;line-height:1.3;margin-top:2px}
+}
+/* Promos de la semana: continuidad con la portada */
+.hero{background:var(--cream) !important}
+.promo-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:40px !important}
+.pm-ey{display:block;font:700 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.promo-head h2{font-family:var(--f-display) !important;font-weight:900 !important;font-size:clamp(28px,3.2vw,40px) !important;letter-spacing:-.02em;line-height:1.05}
+.pm-stk{width:150px;height:auto;transform:rotate(-5deg);margin-bottom:4px}
+.promo-rail{padding-top:18px !important;padding-bottom:10px !important;gap:20px !important}
+.pslide{grid-template-columns:112px 1fr !important;gap:16px !important;align-items:center}
+.pslide img{width:112px !important;height:112px !important;border-radius:18px !important}
+.ps-big{font-family:var(--f-display) !important;font-weight:900 !important;font-size:26px !important;letter-spacing:-.02em}
+.ps-name2{font-size:14.5px !important;font-weight:600 !important;margin:2px 0 4px}
+.ps-btn{background:var(--red) !important;color:#fff !important;text-decoration:none !important;border-radius:999px !important;padding:8px 16px !important;font:700 13.5px var(--f-body) !important;margin-top:6px !important}
+.ps-btn:hover{background:#b9221f !important}
+@media (min-width:900px){.pslide{grid-template-columns:96px minmax(0,1fr) !important;gap:14px !important}.pslide img{width:96px !important;height:96px !important}.ps-big{font-size:clamp(19px,1.6vw,23px) !important}}
+@media (max-width:899px){.promo-head{padding-top:30px !important}.pm-stk{width:104px}.pslide{grid-template-columns:96px 1fr !important}.pslide img{width:96px !important;height:96px !important}.ps-big{font-size:23px !important}}
 </style>
 
 <div class="announce" aria-live="polite"><span id="annTxt">Domicilios en Medellín · Envíos nacionales e internacionales</span></div>
@@ -757,7 +826,7 @@ body.pv .bhero.hx,body.pv .ts{display:none !important}
       <a class="tb-link" href="#tienda" data-scroll="tienda" data-i18n="navStores">Nuestras tiendas</a>
     </nav>
     <div class="tb-right">
-      <button type="button" class="tb-btn" id="tbSearch" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button type="button" class="tb-btn" id="tbSearch" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tb-lbl" data-i18n="navSearch">Buscar</span></button>
       <div class="tb-lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div>
       <button type="button" class="tb-btn" id="tbBag" aria-label="Tu pedido"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="tbCount" hidden>0</b></button>
     </div>
@@ -767,15 +836,16 @@ body.pv .bhero.hx,body.pv .ts{display:none !important}
   <div class="wrap hx-grid">
     <div class="hx-txt">
       <span class="hx-ey" data-i18n="bhEy">Souvenirs de Medellín · El Poblado</span>
-      <h1 class="hx-h" id="bhH" data-i18n-html="bhH">Un pedacito de <em>Medellín</em> para llevar</h1>
-      <p class="hx-p" data-i18n="bhP">Recuerdos que cuentan historias, regalos que conectan y productos que te hacen volver a Medellín, estés donde estés.</p>
+      <h1 class="hx-h" id="bhH" data-i18n-html="bhH">Un pedacito de <em>Medellín</em> pa’ llevar</h1>
+      <p class="hx-p" data-i18n="bhP">Recuerdos que cuentan historias, regalos que conectan y un poquito de nuestra tierra para llevar contigo.</p>
       <div class="hx-cta"><a class="hx-btn" href="#categorias" data-scroll="categorias" data-i18n="bhShop">Explorar productos</a><a class="hx-btn ghost" href="#tienda" data-scroll="tienda" data-i18n="bhStores">Conoce nuestras tiendas</a></div>
     </div>
     <div class="hx-col" aria-hidden="false">
       <figure class="hx-f big"><img src="tienda/collage-estanteria.jpg" alt="Estantería de la tienda con placas de Colombia, imanes de Medellín y copas" fetchpriority="high"></figure>
-      <figure class="hx-f"><img src="tienda/collage-pocillo.jpg" alt="Pocillo Te Amo MDE Souvenirs"></figure>
+      <figure class="hx-f"><img src="tienda/collage-monedero.jpg" alt="Monedero Te Amo MDE en la mano de una clienta"></figure>
       <figure class="hx-f"><img src="tienda/collage-fachada.jpg" alt="Fachada de la tienda Te Amo Medellín Souvenirs" loading="lazy"></figure>
       <img class="hx-stk" src="marca/sticker-pedacito.svg" alt="Sticker: Un pedacito de aquí">
+      <img class="hx-doo d1" src="marca/cafe-verde.svg" alt="" aria-hidden="true"><img class="hx-doo d2" src="marca/metrocable-verde.svg" alt="" aria-hidden="true">
     </div>
   </div>
 </section>
@@ -786,7 +856,7 @@ body.pv .bhero.hx,body.pv .ts{display:none !important}
   <li><img src="marca/chat.svg" alt="" aria-hidden="true"><span><b data-i18n="ts4H">Atención personalizada</b><small data-i18n="ts4P">Te asesoramos por WhatsApp</small></span></li>
 </ul></div></section>
 <section class="hero">
-  <div class="wrap promo-head"><h2 data-i18n="promoH">Promos de la semana</h2></div>
+  <div class="wrap promo-head"><div><span class="pm-ey" data-i18n="pmEy">Esta semana</span><h2 data-i18n="promoH">Promos de la semana</h2></div><img class="pm-stk" src="marca/sticker-hecho-mde.svg" alt="Sticker Hecho en MDE" width="150" height="62"></div>
   <div class="promo-rail" id="promoRail" aria-label="Promociones"></div>
   <div class="promo-dots" id="promoDots" hidden></div>
   <div class="wrap"><button type="button" class="bulk" id="bulkBan" hidden><span class="bk-ic" aria-hidden="true">💼</span><span class="bk-t"><b data-i18n="bkH">¿Emprendes? Compra por paquete y gana</b><small id="bkP"></small></span><span class="bk-go" data-i18n="bkGo">Ver precios por mayor →</span></button></div>
@@ -1015,7 +1085,7 @@ const T={es:{
  each:'c/u',follow:'Síguenos y <em>enamórate</em> de Medellín',
  foot:'Te Amo Medellín · Souvenirs. Los precios incluyen impuestos. Las cantidades se actualizan cada día desde nuestro inventario, así que te confirmamos todo al recibir tu pedido.',
  mHome:'Inicio',mShop:'Tienda',mBiz:'Regalos corporativos',mStore:'Nuestra tienda',mPaisa:'Diccionario paisa',mVisit:'Visítanos y formas de pago',mContact:'Contáctanos por WhatsApp',mAll:'Ver todo',
- ann:['¿Te vas pronto? Te lo llevamos a tu hotel','Domicilios en Medellín y envíos internacionales','¿Emprendes? Arequipe La Villa por paquete a precio por mayor','Kits corporativos: cotiza por WhatsApp','Visítanos en Calle 10 y Manila, El Poblado'],promoEy:'Promo',packU:u=>`Sale a ${u} c/u`,packG:(s,g)=>`Véndelo a ${s} y ganas ${g} por paquete`,upTxt:u=>`💼 ¿Vas a revender? Por paquete x30 sale a ${u} c/u`,bkH:'¿Emprendes? Compra por paquete y gana',bkP:(n,u,s,g)=>`${n}: sale a ${u} c/u. Si lo vendes a ${s}, te ganas ${g} por paquete.`,bkGo:'Ver precios por mayor →',mBulk:'Para emprender · por mayor',navShop:'Tienda',navBulk:'Para emprender',navBiz:'Regalos empresariales',navStores:'Nuestras tiendas',bhStores:'Conoce nuestras tiendas',ts1H:'Dos tiendas en Medellín',ts1P:'Calle 10 y Manila, El Poblado',ts2H:'Entregas en hoteles y Airbnb',ts2P:'Domicilios en Medellín',ts3H:'Envíos nacionales e internacionales',ts3P:'A toda Colombia y al exterior',ts4H:'Atención personalizada',ts4P:'Te asesoramos por WhatsApp',bhEy:'Souvenirs de Medellín · El Poblado',bhH:'Un pedacito de <em>Medellín</em> para llevar',bhP:'Recuerdos que cuentan historias, regalos que conectan y productos que te hacen volver a Medellín, estés donde estés.',bhShop:'Explorar productos',bhBiz:'Regalos corporativos',bhT1:'Domicilio a tu hotel',bhT2:'Envíos a toda Colombia',bhT3:'2 tiendas en El Poblado',promoH:'Promos de la semana',buy:'¡Compra aquí!',
+ ann:['¿Te vas pronto? Te lo llevamos a tu hotel','Domicilios en Medellín y envíos internacionales','¿Emprendes? Arequipe La Villa por paquete a precio por mayor','Kits corporativos: cotiza por WhatsApp','Visítanos en Calle 10 y Manila, El Poblado'],promoEy:'Promo',packU:u=>`Sale a ${u} c/u`,packG:(s,g)=>`Véndelo a ${s} y ganas ${g} por paquete`,upTxt:u=>`💼 ¿Vas a revender? Por paquete x30 sale a ${u} c/u`,bkH:'¿Emprendes? Compra por paquete y gana',bkP:(n,u,s,g)=>`${n}: sale a ${u} c/u. Si lo vendes a ${s}, te ganas ${g} por paquete.`,bkGo:'Ver precios por mayor →',mBulk:'Para emprender · por mayor',navSearch:'Buscar',pmEy:'Esta semana',navShop:'Tienda',navBulk:'Para emprender',navBiz:'Regalos empresariales',navStores:'Nuestras tiendas',bhStores:'Conoce nuestras tiendas',ts1H:'Dos tiendas en Medellín',ts1P:'Calle 10 y Manila, El Poblado',ts2H:'Entregas en hoteles y Airbnb',ts2P:'Domicilios en Medellín',ts3H:'Envíos nacionales e internacionales',ts3P:'A toda Colombia y al exterior',ts4H:'Atención personalizada',ts4P:'Te asesoramos por WhatsApp',bhEy:'Souvenirs de Medellín · El Poblado',bhH:'Un pedacito de <em>Medellín</em> pa’ llevar',bhP:'Recuerdos que cuentan historias, regalos que conectan y un poquito de nuestra tierra para llevar contigo.',bhShop:'Explorar productos',bhBiz:'Regalos corporativos',bhT1:'Domicilio a tu hotel',bhT2:'Envíos a toda Colombia',bhT3:'2 tiendas en El Poblado',promoH:'Promos de la semana',buy:'¡Compra aquí!',
  shopH:'Ven a <em>conocernos</em>',shopP:'Dos tiendas en El Poblado llenas de Medellín: souvenirs, artesanías, café y dulces típicos.',
  bizEy:'Empresas y al por mayor',bizH:'Kits empresariales y regalos corporativos',bizP:'Armamos kits con productos típicos de Medellín para clientes, colaboradores y eventos, y vendemos al por mayor productos seleccionados.',bizBtn:'Cotizar por WhatsApp',
  visitH:'Visítanos',how:'Cómo llegar →',payH:'Formas de pago',pay1:'Tarjeta débito y crédito en tienda',pay2:'Efectivo en tienda',pay3:'Transferencia, código QR y link de pago',
@@ -1044,7 +1114,7 @@ en:{
  each:'each',follow:'Follow us and <em>fall in love</em> with Medellín',
  foot:'Te Amo Medellín · Souvenirs. Prices in Colombian pesos (COP), taxes included. Stock is updated daily from our inventory, and we confirm everything when we receive your order.',
  mHome:'Home',mShop:'Shop',mBiz:'Corporate gifts',mStore:'Our store',mPaisa:'Paisa dictionary',mVisit:'Visit us & payments',mContact:'Contact us on WhatsApp',mAll:'See all',
- ann:['Leaving soon? We deliver to your hotel','Delivery in Medellín & international shipping','Reselling? La Villa arequipe by the pack, at wholesale prices','Corporate gift kits: get a quote on WhatsApp','Visit us at Calle 10 & Manila, El Poblado'],promoEy:'Deal',packU:u=>`Only ${u} each`,packG:(s,g)=>`Resell at ${s} and earn ${g} per pack`,upTxt:u=>`💼 Reselling? Pack of 30 at ${u} each`,bkH:'Starting a business? Buy by the pack',bkP:(n,u,s,g)=>`${n}: ${u} each. Resell at ${s} and earn ${g} per pack.`,bkGo:'See wholesale prices →',mBulk:'Wholesale · for resellers',navShop:'Shop',navBulk:'Wholesale',navBiz:'Corporate gifts',navStores:'Our stores',bhStores:'Visit our stores',ts1H:'Two stores in Medellín',ts1P:'Calle 10 & Manila, El Poblado',ts2H:'Delivery to your hotel or Airbnb',ts2P:'Anywhere in Medellín',ts3H:'Shipping in Colombia & abroad',ts3P:'Nationwide and international',ts4H:'Personal service',ts4P:'We help you on WhatsApp',bhEy:'Medellín souvenirs · El Poblado',bhH:'A little piece of <em>Medellín</em> to take home',bhP:'Souvenirs with a story, gifts that bring people together, and little things that take you back to Medellín, wherever you are.',bhShop:'Shop the collection',bhBiz:'Corporate gifts',bhT1:'Delivery to your hotel',bhT2:'Shipping across Colombia',bhT3:'2 stores in El Poblado',promoH:'This week’s deals',buy:'Shop now!',
+ ann:['Leaving soon? We deliver to your hotel','Delivery in Medellín & international shipping','Reselling? La Villa arequipe by the pack, at wholesale prices','Corporate gift kits: get a quote on WhatsApp','Visit us at Calle 10 & Manila, El Poblado'],promoEy:'Deal',packU:u=>`Only ${u} each`,packG:(s,g)=>`Resell at ${s} and earn ${g} per pack`,upTxt:u=>`💼 Reselling? Pack of 30 at ${u} each`,bkH:'Starting a business? Buy by the pack',bkP:(n,u,s,g)=>`${n}: ${u} each. Resell at ${s} and earn ${g} per pack.`,bkGo:'See wholesale prices →',mBulk:'Wholesale · for resellers',navSearch:'Search',pmEy:'This week',navShop:'Shop',navBulk:'Wholesale',navBiz:'Corporate gifts',navStores:'Our stores',bhStores:'Visit our stores',ts1H:'Two stores in Medellín',ts1P:'Calle 10 & Manila, El Poblado',ts2H:'Delivery to your hotel or Airbnb',ts2P:'Anywhere in Medellín',ts3H:'Shipping in Colombia & abroad',ts3P:'Nationwide and international',ts4H:'Personal service',ts4P:'We help you on WhatsApp',bhEy:'Medellín souvenirs · El Poblado',bhH:'A little piece of <em>Medellín</em> to take home',bhP:'Souvenirs that tell a story, gifts that bring people together, and a little piece of our land to take with you.',bhShop:'Shop the collection',bhBiz:'Corporate gifts',bhT1:'Delivery to your hotel',bhT2:'Shipping across Colombia',bhT3:'2 stores in El Poblado',promoH:'This week’s deals',buy:'Shop now!',
  shopH:'Come <em>visit us</em>',shopP:'Two stores in El Poblado full of Medellín: souvenirs, crafts, coffee and local sweets.',
  bizEy:'Companies & wholesale',bizH:'Corporate kits and business gifts',bizP:'We build kits with typical Medellín products for clients, teams and events, and sell selected products wholesale.',bizBtn:'Get a quote on WhatsApp',
  visitH:'Visit us',how:'Directions →',payH:'Payment methods',pay1:'Debit and credit cards in store',pay2:'Cash in store',pay3:'Bank transfer, QR code and payment link',
