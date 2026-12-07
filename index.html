@@ -811,6 +811,54 @@ body.pv .bhero.hx,body.pv .ts{display:none !important}
 .ps-btn:hover{background:#b9221f !important}
 @media (min-width:900px){.pslide{grid-template-columns:96px minmax(0,1fr) !important;gap:14px !important}.pslide img{width:96px !important;height:96px !important}.ps-big{font-size:clamp(19px,1.6vw,23px) !important}}
 @media (max-width:899px){.promo-head{padding-top:30px !important}.pm-stk{width:104px}.pslide{grid-template-columns:96px 1fr !important}.pslide img{width:96px !important;height:96px !important}.ps-big{font-size:23px !important}}
+
+/* ===================== FASE 1 · cierre ===================== */
+/* Barra superior: contraste alto en todos los mensajes */
+.announce{background:var(--green) !important;color:#FDFBF7 !important;font:700 13px/1.3 var(--f-body) !important;letter-spacing:.015em;min-height:34px !important}
+#annTxt{color:#FDFBF7}
+@media (max-width:899px){.announce{font-size:12.5px !important;min-height:32px !important}}
+/* Anclas: el encabezado fijo no tapa los títulos */
+html{scroll-padding-top:104px}
+[id]{scroll-margin-top:104px}
+@media (max-width:899px){html{scroll-padding-top:80px}[id]{scroll-margin-top:80px}}
+/* Portada ~12% más baja */
+.hx-grid{padding-block:28px 40px !important;gap:48px}
+.hx-col{height:clamp(340px,31vw,440px) !important}
+.hx-h{font-size:clamp(40px,4.9vw,68px) !important;margin-bottom:14px !important}
+.hx-ey{margin-bottom:10px !important}
+.hx-p{margin-bottom:22px !important}
+.hx-doo.d1{width:72px !important;top:-34px !important;left:-64px !important}
+@media (max-width:899px){
+  .hx-grid{padding-block:16px 22px !important;gap:14px}
+  .hx-ey{font-size:12px !important;margin-bottom:8px !important}
+  .hx-btn.ghost{min-height:44px !important}
+  .hx-h{font-size:clamp(32px,9.2vw,40px) !important;margin-bottom:8px !important}
+  .hx-p{font-size:15.5px !important;line-height:1.45 !important;margin-bottom:12px !important}
+  .hx-col{height:140px !important}
+  .hx-cta{gap:10px 18px}
+}
+/* Promociones: tarjetas comerciales en cuadrícula */
+.promo-rail{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px !important;overflow:visible !important;padding:18px 0 8px !important;max-width:1120px;margin:0 auto;width:calc(100% - 32px)}
+.pslide{display:flex !important;flex-direction:column;align-items:stretch;gap:0 !important;padding:0 !important;background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;height:auto !important;min-height:0 !important;overflow:visible !important}
+.pslide img{order:-1;width:100% !important;height:auto !important;aspect-ratio:1/1;object-fit:cover;border-radius:18px !important;background:var(--pc);margin-bottom:12px}
+.ps-txt{display:flex !important;flex-direction:column;align-items:stretch;gap:4px !important;padding:0 2px !important;flex:1}
+.ps-big{font-size:clamp(21px,1.9vw,26px) !important;white-space:nowrap;color:var(--red) !important}
+.ps-name2{font-size:15px !important;line-height:1.3 !important;min-height:2.6em;margin:0 0 8px !important}
+.ps-btn{margin-top:auto !important;width:100%;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:899px){
+  .promo-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px !important;width:calc(100% - 32px)}
+  .ps-big{font-size:clamp(19px,5.6vw,22px) !important}
+  .ps-name2{font-size:14px !important}
+  .ps-btn{font-size:13.5px !important;padding:8px 10px !important}
+  .pslide img{border-radius:14px !important;margin-bottom:10px}
+}
+/* Pie de página */
+.f-logo{width:84px !important;height:auto;flex:0 0 auto}
+.social-links{gap:14px 26px}
+.social-links a i.si{width:40px;height:40px;border-radius:50%;background:transparent !important;border:1.5px solid rgba(253,251,247,.45);color:#FDFBF7;display:grid;place-items:center}
+.social-links a:hover i.si{background:var(--red) !important;border-color:var(--red)}
+.social-links a b{color:#cfcabb !important}
+footer a:focus-visible{outline:2px solid #FFC757;outline-offset:3px}
 </style>
 
 <div class="announce" aria-live="polite"><span id="annTxt">Domicilios en Medellín · Envíos nacionales e internacionales</span></div>
@@ -922,11 +970,13 @@ body.pv .bhero.hx,body.pv .ts{display:none !important}
 
 <footer>
   <div class="wrap">
+    <img class="f-logo" src="marca/logo-fondo-oscuro.svg" alt="Te Amo Medellín Souvenirs" width="84" height="96">
     <div class="social">
       <h2 data-i18n-html="follow">Síguenos y <em>enamórate</em> de Medellín</h2>
       <div class="social-links">
-        <a href="https://www.instagram.com/teamomedellinoficial/" target="_blank" rel="noopener"><i style="background:var(--c-acc)">IG</i><span><b>Instagram</b>@teamomedellinoficial</span></a>
-        <a href="https://www.tiktok.com/@souvenirsmedellin" target="_blank" rel="noopener"><i style="background:var(--c-souv)">TT</i><span><b>TikTok</b>@souvenirsmedellin</span></a>
+        <a href="https://www.instagram.com/teamomedellinoficial/" target="_blank" rel="noopener" aria-label="Instagram @teamomedellinoficial"><i class="si"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></i><span><b>Instagram</b>@teamomedellinoficial</span></a>
+        <a href="https://www.tiktok.com/@souvenirsmedellin" target="_blank" rel="noopener" aria-label="TikTok @souvenirsmedellin"><i class="si"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 3c.4 2.6 2 4.2 4.5 4.4v3.1c-1.7 0-3.2-.5-4.5-1.4v6.3A5.6 5.6 0 1 1 8.9 9.8v3.2a2.5 2.5 0 1 0 2.5 2.5V3h3.1z" fill="currentColor"/></svg></i><span><b>TikTok</b>@souvenirsmedellin</span></a>
+        <a href="https://wa.me/573134740880" target="_blank" rel="noopener" aria-label="WhatsApp 313 474 0880"><i class="si"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 7.8c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.7-.7c.2-.2.4-.2.7-.1l1.9.8c.3.1.4.3.4.5v.6c0 .3 0 .6-.6.9-.6.4-1.5.6-2.5.3-2.4-.8-4.6-3-5.4-5.4-.3-1-.1-1.9.3-2.4z" fill="currentColor"/></svg></i><span><b>WhatsApp</b>313 474 0880</span></a>
       </div>
     </div>
     <div class="fgrid">
