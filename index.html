@@ -859,6 +859,17 @@ html{scroll-padding-top:104px}
 .social-links a:hover i.si{background:var(--red) !important;border-color:var(--red)}
 .social-links a b{color:#cfcabb !important}
 footer a:focus-visible{outline:2px solid #FFC757;outline-offset:3px}
+
+/* FASE 1 · tarjetas de producto ordenadas */
+.card .ph .hot{position:absolute;top:10px;left:10px;margin:0;background:#FFE8E6;box-shadow:0 1px 3px rgba(24,24,30,.12);z-index:2}
+.card .name{min-height:calc(2em * 1.25)}
+.card .row{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px}
+.card .row>span:last-child{display:block}
+.card .row .btn,.card .row .step{width:100%;min-height:40px;justify-content:center}
+.card .row .step{display:flex}
+.card .row .step output{flex:1;text-align:center}
+.card .price{font-size:18px}
+@media(max-width:600px){.card .price{font-size:16px}.card .ph .hot{top:8px;left:8px}}
 </style>
 
 <div class="announce" aria-live="polite"><span id="annTxt">Domicilios en Medellín · Envíos nacionales e internacionales</span></div>
@@ -1295,7 +1306,7 @@ function bodyHTML(p,d){
   if(p.pack){const u=Math.round(o.price/p.pack.n),g=(p.pack.sug-u)*p.pack.n;save=`<span class="save">${t("packU")(fmt(u))}</span>`+(g>0?`<span class="gain">${t("packG")(fmt(p.pack.sug),fmt(g))}</span>`:"")}
   const upP=p.up&&DATA.products.find(x=>x.key===p.up&&avail(x).length);
   const up=upP?`<button type="button" class="upsell" data-upgo="${upP.key}">${t("upTxt")(upP.pack?fmt(Math.round(selected(upP).price/upP.pack.n)):"")} →</button>`:"";
-  return `<div class="body">${hot}<h3 class="name">${esc(pn(p))}</h3>${opts}${up}<div class="row"><span class="pwrap"><span class="price">${fmt(o.price)}</span>${save}</span><span>${controlHTML(K(o.id,d))}</span></div></div>`;
+  return `<div class="body"><h3 class="name">${esc(pn(p))}</h3>${opts}<div class="row"><span class="pwrap"><span class="price">${fmt(o.price)}</span>${save}</span><span>${controlHTML(K(o.id,d))}</span></div></div>`;
 }
 function cardHTML(p){
   const c=catOf(p.cat), o=selected(p);
@@ -1304,7 +1315,8 @@ function cardHTML(p){
     : `<img class="ico" src="${ICONS[c.icon]}" alt=""><span class="soon">${t("soon")}</span>`;
   const last=o.q<=3?`<span class="last">${t("last")}</span>`:"";
   const promo=p.promo?`<span class="promo">${t("promo")} ${esc(p.promo)}</span>`:"";
-  return `<article class="card" data-card="${p.key}"><div class="ph" style="background:${c.color}">${media}${last}${promo}</div>${bodyHTML(p)}</article>`;
+  const hot=(DATA.top||[]).includes(p.key)&&o.q>3?`<span class="hot">${t("hot")}</span>`:"";
+  return `<article class="card" data-card="${p.key}"><div class="ph" style="background:${c.color}">${media}${last}${hot}${promo}</div>${bodyHTML(p)}</article>`;
 }
 
 const WORDS=[
