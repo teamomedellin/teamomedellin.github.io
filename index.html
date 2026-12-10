@@ -1205,7 +1205,7 @@ function renderCats(){if(!DATA.products.length)return;
   const cs=DATA.categories.map(c=>{const it=DATA.products.filter(p=>p.cat===c.name&&avail(p).length).sort((a,b)=>a.rank-b.rank);return{c,it,ph:(it.find(p=>p.photos.length)||{photos:[]}).photos[0]}}).filter(x=>x.it.length);
   const a=(x,cls)=>`<a href="#cat-${slug(x.c.name)}" data-jump="${esc(x.c.name)}"${cls?` class="${cls}"`:""}>`;
   document.getElementById("catsGrid").innerHTML=cs.map(x=>`${a(x,"ctile")}<span class="ct-ph" style="background:${x.c.color}">${x.ph?`<img src="${x.ph}" alt="" loading="lazy">`:`<img class="ico" src="${ICONS[x.c.icon]||ICONS.gift}" alt="">`}</span><span class="ct-t"><b>${esc(cn(x.c))}</b><small>${t("catGo")(x.it.length)} →</small></span></a>`).join("");
-  document.getElementById("catnav").innerHTML=cs.map(x=>a(x)+esc(cn(x.c))+"</a>").join("");
+  document.getElementById("catnav").innerHTML=cs.filter(x=>x.c.name!=="Para emprender").map(x=>a(x)+esc(cn(x.c))+"</a>").join("");
   document.getElementById("fCats").innerHTML=cs.map(x=>"<li>"+a(x)+esc(cn(x.c))+"</a></li>").join("");
   document.getElementById("fWa").href=waLink(t("waHi"));}
 function go(c){const h=c&&c!=="Todo"?"#c="+slug(c):"";if((location.hash||"")!==h)history.pushState(null,"",h||location.pathname+location.search);applyRoute(true)}
