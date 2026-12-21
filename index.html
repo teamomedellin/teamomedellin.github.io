@@ -870,6 +870,10 @@ footer a:focus-visible{outline:2px solid #FFC757;outline-offset:3px}
 .card .row .step output{flex:1;text-align:center}
 .card .price{font-size:18px}
 @media(max-width:600px){.card .price{font-size:16px}.card .ph .hot{top:8px;left:8px}}
+
+/* Etiquetas de la foto: apiladas a la izquierda para que no se tapen */
+.card .ph .promo{left:10px;right:auto;top:10px;z-index:2}
+@media(max-width:600px){.card .ph .promo{left:8px;top:8px}}
 </style>
 
 <div class="announce" aria-live="polite"><span id="annTxt">Domicilios en Medellín · Envíos nacionales e internacionales</span></div>
@@ -1315,7 +1319,7 @@ function cardHTML(p){
     : `<img class="ico" src="${ICONS[c.icon]}" alt=""><span class="soon">${t("soon")}</span>`;
   const last=o.q<=3?`<span class="last">${t("last")}</span>`:"";
   const promo=p.promo?`<span class="promo">${t("promo")} ${esc(p.promo)}</span>`:"";
-  const hot=(DATA.top||[]).includes(p.key)&&o.q>3?`<span class="hot">${t("hot")}</span>`:"";
+  const hot=(DATA.top||[]).includes(p.key)&&o.q>3&&!p.promo?`<span class="hot">${t("hot")}</span>`:"";
   return `<article class="card" data-card="${p.key}"><div class="ph" style="background:${c.color}">${media}${last}${hot}${promo}</div>${bodyHTML(p)}</article>`;
 }
 
