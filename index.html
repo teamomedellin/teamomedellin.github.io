@@ -1562,6 +1562,7 @@ function fmtDate(s){try{return new Date(s+"T12:00:00").toLocaleDateString(t("dat
 applyStatic();renderPaisa();
 fetch("catalogo.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   DATA=d; CONFIG={whatsapp:d.whatsapp,updated:d.updated};
+  d.products.forEach(p=>{p.photos=(p.photos||[]).map(f=>/\?/.test(f)?f:f+"?v=crema1")});
   d.products.forEach(p=>p.options.forEach(o=>OPT[o.id]={p,o}));
   applyStatic(); renderChips(); renderList(); renderCats(); if(/^#c=/.test(location.hash))applyRoute(false); renderOrder(); checkHash(); renderPromos(); window.dispatchEvent(new Event("tam-ready"));
   try{const ks=(d.top||[]).concat(d.products.map(p=>p.key));const seen=new Set();const ph=[];for(const k of ks){const p=d.products.find(x=>x.key===k);if(!p||seen.has(k)||!p.photos.length||!avail(p).length)continue;seen.add(k);ph.push(p.photos[0]);if(ph.length>=10)break}
