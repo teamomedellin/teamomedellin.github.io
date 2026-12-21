@@ -877,6 +877,14 @@ footer a:focus-visible{outline:2px solid #FFC757;outline-offset:3px}
 
 /* Fondo crema único para fotos de producto */
 .card .ph,.ct-ph{background:#F6EEDA !important}
+
+/* Video de regalos empresariales (reel de Instagram) */
+.biz{display:grid !important;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto;column-gap:48px;row-gap:18px;align-items:center}
+.biz>div{grid-column:1;grid-row:1;align-self:end}
+.biz>.bizbtn{grid-column:1;grid-row:2;justify-self:start;align-self:start}
+.biz-vid{grid-column:2;grid-row:1/span 2;margin:0;width:340px;height:600px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.biz-vid iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:899px){.biz{grid-template-columns:minmax(0,1fr)}.biz-vid{grid-column:1;grid-row:3;justify-self:center;width:min(340px,100%);height:560px}}
 </style>
 
 <div class="announce" aria-live="polite"><span id="annTxt">Domicilios en Medellín · Envíos nacionales e internacionales</span></div>
@@ -975,6 +983,7 @@ footer a:focus-visible{outline:2px solid #FFC757;outline-offset:3px}
   <div class="biz" id="empresas">
     <div><span class="eyebrow" data-i18n="bizEy">Empresas y al por mayor</span><h2 data-i18n="bizH">Kits empresariales y regalos corporativos</h2><p data-i18n="bizP">Armamos kits con productos típicos de Medellín para clientes, colaboradores y eventos, y vendemos al por mayor productos seleccionados.</p></div>
     <a class="bizbtn" id="bizwa" href="#" target="_blank" rel="noopener" data-i18n="bizBtn">Cotizar por WhatsApp</a>
+    <figure class="biz-vid"><iframe src="https://www.instagram.com/reel/DdUQB1Ihvvh/embed/" title="Video de kits empresariales Te Amo Medellín en Instagram" loading="lazy" allowfullscreen scrolling="no" frameborder="0"></iframe></figure>
   </div>
   <div class="infogrid" id="visitanos">
     <article class="icard"><h3 data-i18n="visitH">Visítanos</h3>
